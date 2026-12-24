@@ -1,0 +1,43 @@
+{
+    "name": "scottimariano/laravel-single-session",
+    "description": "One active session per user in Laravel: the last login wins, and the displaced device is told why.",
+    "keywords": ["laravel", "session", "single session", "authentication", "sanctum"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "scottimariano",
+            "homepage": "https://github.com/scottimariano"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/auth": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "laravel/sanctum": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ScottiMariano\\SingleSession\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ScottiMariano\\SingleSession\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ScottiMariano\\SingleSession\\SingleSessionServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
