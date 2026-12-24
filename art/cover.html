@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; }
+  body {
+    background: #0f1115;
+    color: #f5f5f4;
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    gap: 48px;
+    align-items: center;
+    padding: 0 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 10px;
+    background: #ff2d20;
+  }
+  .eyebrow {
+    font: 600 20px/1 "SF Mono", Menlo, monospace;
+    color: #ff2d20;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-size: 66px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 30px;
+  }
+  .tagline {
+    font-size: 29px;
+    line-height: 1.35;
+    color: #a8a29e;
+    max-width: 560px;
+  }
+  .tagline b { color: #f5f5f4; font-weight: 600; }
+  .foot {
+    position: absolute;
+    left: 72px;
+    bottom: 48px;
+    font: 500 19px/1 "SF Mono", Menlo, monospace;
+    color: #78716c;
+  }
+
+  .devices { display: flex; flex-direction: column; gap: 22px; }
+  .device {
+    border-radius: 16px;
+    padding: 24px 26px;
+    font: 500 19px/1.45 "SF Mono", Menlo, monospace;
+  }
+  .device .label {
+    font: 600 15px/1 -apple-system, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .old { background: #1a1d23; border: 1px solid #2a2e36; color: #d6d3d1; }
+  .old .label { color: #ff6b61; }
+  .old .dot { background: #ff2d20; }
+  .new { background: #16201b; border: 1px solid #23392d; color: #d6d3d1; }
+  .new .label { color: #4ade80; }
+  .new .dot { background: #22c55e; }
+  .status { color: #78716c; }
+  .msg { color: #f5f5f4; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="eyebrow">laravel-single-session</div>
+    <h1>One active<br>session per user</h1>
+    <p class="tagline">The last login wins, and the <b>displaced device is told why.</b></p>
+  </div>
+
+  <div class="devices">
+    <div class="device new">
+      <div class="label"><span class="dot"></span>Phone · just logged in</div>
+      <div><span class="status">200</span> <span class="msg">OK</span></div>
+    </div>
+    <div class="device old">
+      <div class="label"><span class="dot"></span>Laptop · next request</div>
+      <div><span class="status">401</span> <span class="msg">Your session was ended because your account was signed in on another device.</span></div>
+    </div>
+  </div>
+
+  <div class="foot">composer require scottimariano/laravel-single-session</div>
+</body>
+</html>

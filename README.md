@@ -1,3 +1,5 @@
+![Laravel Single Session: one active session per user. The last login wins, and the displaced device is told why.](https://raw.githubusercontent.com/scottimariano/laravel-single-session/main/art/banner.png)
+
 # Laravel Single Session
 
 One active session per user: when a user logs in on a new device, the previous device is logged out on its next request, and it is told why.
